@@ -48,7 +48,7 @@ public class ValidatorTests
 
         var services = new ServiceCollection();
         services.AddEInvoiceValidationServices();
-        var serviceProvider = services.BuildServiceProvider();
+        await using var serviceProvider = services.BuildServiceProvider();
 
         var invoiceValidationService = serviceProvider.GetRequiredService<IInvoiceValidationService>();
 

@@ -41,7 +41,7 @@ foreach (var filePath in filePaths)
     }
 }
 
-static void LogValidationErrors<T>(IList<T> failedAsserts)
+static void LogValidationErrors<T>(IList<T>? failedAsserts)
     where T : class
 {
     if (failedAsserts == null) return;

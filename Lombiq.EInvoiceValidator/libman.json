@@ -43,7 +43,7 @@
       "library": "follow-redirects@1.16.3"
     },
     {
-      "library": "form-data@4.0.6"
+      "library": "form-data@4.0.7"
     },
     {
       "library": "function-bind@1.1.2"

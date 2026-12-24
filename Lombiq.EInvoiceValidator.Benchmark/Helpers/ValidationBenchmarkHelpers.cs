@@ -118,7 +118,7 @@ public static class ValidationBenchmarkHelpers
         }
 
         var outputPath = Path.Combine(BenchmarkResults, "test_1.md");
-        Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+        Directory.CreateDirectory(Path.GetDirectoryName(outputPath));
         if (File.Exists(outputPath))
         {
             var i = 2;
@@ -152,10 +152,10 @@ public static class ValidationBenchmarkHelpers
     private static AverageDurations AverageDurations(IList<BenchmarkRunResult> results) =>
         new()
         {
-            SchematronInnerMs = ToAverageString(results.Select(item => (long)item.Result.SchematronValidationResult!.InnerValidationDurationMs)),
+            SchematronInnerMs = ToAverageString(results.Select(item => (long)item.Result.SchematronValidationResult.InnerValidationDurationMs)),
             TotalMs = ToAverageString(results.Select(item => item.ElapsedMilliseconds)),
         };
 
     private static string ToAverageString(IEnumerable<long> numbers) =>
-        Math.Round(numbers.Average(), 3, MidpointRounding.AwayFromZero).ToTechnicalString()!;
+        Math.Round(numbers.Average(), 3, MidpointRounding.AwayFromZero).ToTechnicalString();
 }

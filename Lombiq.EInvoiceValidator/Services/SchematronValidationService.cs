@@ -2,6 +2,7 @@
 using Lombiq.EInvoiceValidator.Models;
 using Microsoft.Extensions.Caching.Memory;
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,6 +19,11 @@ public class SchematronValidationService : ISchematronValidationService
     private const string En16931CiiValidationSefJson = "EN16931-CII-validation.sef.json";
     private const string En16931UblValidationSefJson = "EN16931-UBL-validation.sef.json";
     private const string FailedAssert = "failed-assert";
+
+    [SuppressMessage(
+        "Security",
+        "S5332:Clear-text protocols should not be used",
+        Justification = "This is the standardized SVRL XML namespace, not a network endpoint.")]
     private const string HttpPurlOclcOrgDsdlSvrl = "http://purl.oclc.org/dsdl/svrl";
 
     private readonly INodeJSService _nodeJsService;

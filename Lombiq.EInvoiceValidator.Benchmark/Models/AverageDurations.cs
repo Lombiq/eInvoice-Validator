@@ -2,6 +2,6 @@
 
 public class AverageDurations
 {
-    public string SchematronInnerMs { get; set; }
-    public string TotalMs { get; set; }
+    public required string SchematronInnerMs { get; set; }
+    public required string TotalMs { get; set; }
 }
